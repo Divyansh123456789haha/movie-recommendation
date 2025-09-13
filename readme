@@ -1,0 +1,76 @@
+# IMDb Movie Recommender
+
+A simple movie recommender system using FastAPI, scikit-learn, and IMDb data.
+
+## Features
+
+- Scrapes IMDb Top 250 movies and saves them as a CSV
+- Clusters movies using TF-IDF (plot/description) and genres
+- FastAPI backend for movie recommendations
+- Example `/recommend` API endpoint
+- Jupyter notebooks for data exploration and clustering
+
+## Project Structure
+
+```
+recsys/
+│
+├── backend/
+│   └── app.py              # FastAPI backend
+│
+├── static/
+│   └── index.html          # Frontend (optional)
+│   └── requirements.txt    # Python dependencies
+│
+├── scrape.ipynb            # Notebook for scraping IMDb
+├── dsset.ipynb             # Notebook for clustering & analysis
+├── imdb_top_movies.csv     # Scraped movie data
+└── .gitignore
+```
+
+## Setup
+
+1. **Clone the repo:**
+   ```sh
+   git clone https://github.com/YOUR-USERNAME/YOUR-REPO.git
+   cd recsys
+   ```
+
+2. **Install dependencies:**
+   ```sh
+   pip install -r static/requirements.txt
+   ```
+
+3. **(Optional) Scrape IMDb data:**
+   - Run `scrape.ipynb` to generate `imdb_top_movies.csv`.
+
+4. **Run the FastAPI backend:**
+   ```sh
+   cd backend
+   uvicorn app:app --reload
+   ```
+   - The API will be available at [http://localhost:8000/recommend?movie=Inception](http://localhost:8000/recommend?movie=Inception)
+
+5. **(Optional) View the frontend:**
+   - Place your `index.html` in the `static/` folder and serve it as needed.
+
+## API Usage
+
+- **Get recommendations:**
+  ```
+  GET /recommend?movie=Inception
+  ```
+
+## Notebooks
+
+- `scrape.ipynb`: Scrape and preprocess IMDb data.
+- `dsset.ipynb`: Cluster movies and visualize results.
+
+## Notes
+
+- The recommender logic can be improved by using real cluster assignments and more features.
+- Make sure `imdb_top_movies.csv` is present before running the backend.
+
+---
+
+**Enjoy your
