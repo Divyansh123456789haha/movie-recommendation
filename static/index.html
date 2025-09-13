@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Movie Recommender</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 20px; }
+    #results { margin-top: 20px; }
+    #suggestion { margin-top: 10px; color: #555; }
+    button { padding: 8px 12px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Movie Recommender</h1>
+  <input type="text" id="movieInput" placeholder="Enter a movie name">
+  <button onclick="getRecommendation()">Search</button>
+  
+  <div id="suggestion"></div>
+  <div id="results"></div>
+
+  <script>
+    async function getRecommendation(movie = null) {
+      const input = document.getElementById("movieInput").value;
+      const query = movie || input;
+      const res = await fetch(`http://127.0.0.1:8000/recommend?movie=${encodeURIComponent(query)}`);
+      const data = await res.json();
+
+      const resultsDiv = document.getElementById("results");
+      const suggestionDiv = document.getElementById("suggestion");
+      resultsDiv.innerHTML = "";
+      suggestionDiv.innerHTML = "";
+
+      if (data.status === "found") {
+        resultsDiv.innerHTML = "<h3>Recommended Movies:</h3><ul>" +
+          data.recommendations.map(r => `<li>${r}</li>`).join("") + "</ul>";
+      } else if (data.status === "suggest") {
+        suggestionDiv.innerHTML = `Did you mean <b>${data.suggestion}</b>? 
+          <button onclick="getRecommendation('${data.suggestion}')">Yes</button>`;
+      } else {
+        resultsDiv.innerHTML = " Movie not found.";
+      }
+    }
+  </script>
+</body>
+</html>
